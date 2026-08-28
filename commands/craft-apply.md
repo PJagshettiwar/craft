@@ -242,7 +242,7 @@ Remaining: <overview>
 
 ---
 
-## Step 4.5 — Reuse check (BLOCKING, before the first test of every task)
+## Step 4.5 — Reuse check (BLOCKING, before starting every task)
 
 <HARD-GATE>
 You may not begin a task until that task's REUSE line exists.
@@ -284,7 +284,8 @@ NEW:   searched <terms> via <serena|grep> + history; nothing comparable found
 
 Use **TodoWrite** alongside the openspec task list.
 
-Per task: reuse check (4.5) → RED → verify RED → GREEN → verify GREEN → REFACTOR → check off.
+Per FULL-TDD task: reuse check (4.5) → RED → verify RED → GREEN → verify GREEN → REFACTOR → check off.
+Per LIGHTWEIGHT task: reuse check (4.5) → IMPL → VERIFY (smoke test or LIGHTWEIGHT line) → REFACTOR → check off.
 
 **CHECK OFF** — flip `- [ ]` → `- [x]` in `tasks.md` immediately on completion, not in a batch
 at the end.
