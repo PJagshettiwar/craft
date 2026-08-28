@@ -1,13 +1,13 @@
 ---
-description: Implement tasks from an OpenSpec change, test-first. Use after craft-propose or to continue an in-progress change. Applies the TDD Iron Law — RED-GREEN-REFACTOR per task.
+description: Implement tasks from an OpenSpec change. Use after craft-propose or to continue an in-progress change. Full TDD for logic tasks, lightweight for config/docs/prompts.
 argument-hint: "[change name — leave blank to pick]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion
 ---
 
-# /craft-apply — implement test-first
+# /craft-apply — implement tier-by-tier
 
-Walk the OpenSpec task list, one task at a time, each one test-first, each one built by
-someone who already knows this codebase.
+Walk the OpenSpec task list, one task at a time, each one at its assigned tier (FULL-TDD
+or LIGHTWEIGHT), each one built by someone who already knows this codebase.
 
 Everything you need is in this file. Do not invoke other skills.
 
@@ -245,8 +245,8 @@ Remaining: <overview>
 ## Step 4.5 — Reuse check (BLOCKING, before the first test of every task)
 
 <HARD-GATE>
-You may not write a test for a task until that task's REUSE line exists.
-No line, no test. No test, no code.
+You may not begin a task until that task's REUSE line exists.
+No REUSE line, no implementation.
 </HARD-GATE>
 
 An AI writes the same email-validation regex four times in one codebase because nothing
@@ -292,11 +292,18 @@ at the end.
 **Progress output per task:**
 
 ```
-Task N/M: <description>
+Task N/M: <description> [FULL-TDD]
 [REUSE]    <the REUSE or NEW line>
 [RED]      test written → running → FAIL (<the actual assertion error>)
 [GREEN]    implementation → running → PASS
 [REFACTOR] <the REFACTOR line> → suite → PASS
+✓ Task N complete
+
+Task N/M: <description> [LIGHTWEIGHT]
+[REUSE]    <the REUSE or NEW line>
+[IMPL]     change made
+[VERIFY]   smoke test added | LIGHTWEIGHT: <reason> — no-test-needed
+[REFACTOR] <the REFACTOR line>
 ✓ Task N complete
 ```
 
@@ -954,6 +961,7 @@ Do NOT claim implementation complete or move to review until, with real output s
 4. All `tasks.md` items are `- [x]`.
 5. No `[DEBUG-` tagged artifacts remain — grep and confirm.
 6. Every task emitted a REUSE line and a REFACTOR line.
+7. Every LIGHTWEIGHT task emitted a `LIGHTWEIGHT:` line.
 </HARD-GATE>
 
 ---
