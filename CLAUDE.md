@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 craft is a self-contained spec-driven SDLC toolkit for Claude Code. Slash commands guide a
-developer through explore → propose → implement (TDD) → review → archive, emitting OpenSpec
+developer through explore → propose → implement (Full TDD or Lightweight, per task) → review → archive, emitting OpenSpec
 artifacts. It invokes no other plugin and spawns no subagents. Installed as a plugin or via
 symlinks.
 

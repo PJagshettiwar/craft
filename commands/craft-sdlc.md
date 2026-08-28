@@ -73,5 +73,5 @@ If a "simple" fix turns out to have depth, restart at `/craft-explore`.
 ## What you do not do
 
 - Do not pick models, agents, or sub-skills — there are none to pick
-- Do not implement anything yourself; `/craft-apply` does that, test-first
+- Do not implement anything yourself; `/craft-apply` does that, tier-by-tier
 - Do not summarise a phase's work in place of that phase writing its file

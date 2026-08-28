@@ -259,7 +259,7 @@ Report a summary: created, already correct, replaced, removed.
 
 ── How craft works ──────────────────────────────────────────────
 Describe a problem. craft asks questions, builds a spec, implements
-test-first, reviews, and archives. You never pick a model or an agent —
+tier-appropriate testing, reviews, and archives. You never pick a model or an agent —
 there are none to pick. Each phase runs in one session and hands the
 next a file, not a conversation.
 
@@ -268,7 +268,7 @@ next a file, not a conversation.
   /craft-explore      fuzzy problem? think it through first
   /craft-propose      create OpenSpec artifacts
   /craft-review-spec  drill the specs against the code before coding
-  /craft-apply        implement test-first, reuse-checked
+  /craft-apply        implement tier-by-tier, reuse-checked
   /craft-review-implementation       spec compliance, quality, security, conciseness
   /craft-archive      verify, sync specs, write back what was learned
   /craft-pr           open a PR from the template
@@ -278,7 +278,7 @@ next a file, not a conversation.
 ── What to expect ───────────────────────────────────────────────
 craft will NOT jump to code. It asks ONE question at a time until the
 problem is clear, proposes 2-3 approaches, gets your approval, then
-builds each task test-first. Before writing anything it checks whether
+builds each task at its assigned tier. Before writing anything it checks whether
 the thing already exists — and says what it searched.
 
 Every phase declares what it knows and, more importantly, what it
