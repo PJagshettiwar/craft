@@ -18,7 +18,7 @@ subagents. Every command is one file you can read top to bottom.
 2. **Anti-hallucination gate.** Every phase forces AI to declare `UNKNOWN:` — what it could not determine and what would resolve it. Silent assumptions become visible ones you correct in five seconds.
 3. **Reuse-first enforcement.** `/craft-apply` cannot write a test until it proves nothing reusable exists — killing the #1 AI defect: the fourth copy of a helper that already lives three files over.
 4. **Git as institutional memory.** "We tried that in March and reverted it" is knowledge no docs hold. craft derives it from `git log -S` and `blame`, and flags a diff that undoes a prior deliberate commit.
-5. **Tiered TDD.** Full TDD tasks get no production code without a failing test first — wrote code before the test? Delete it, start over. Lightweight tasks (config, docs, prompts) skip the ceremony but still get tested. The doctrine is blunt where it needs to be, because the rationalizations are predictable.
+5. **Tiered TDD.** Full TDD tasks get no production code without a failing test first — wrote code before the test? Delete it, start over. Lightweight tasks (config, docs, prompts) skip the ceremony, logging the decision instead. The doctrine is blunt where it needs to be, because the rationalizations are predictable.
 
 ---
 

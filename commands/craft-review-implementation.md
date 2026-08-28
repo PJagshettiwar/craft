@@ -523,9 +523,11 @@ the feature got built?** It reports deleted test files, new skip markers, droppe
 counts, and test files containing no assertion at all.
 
 It never blocks — a legitimate refactor can lower an assertion count. But every line it prints
-needs one sentence in your review saying why it is fine. An unexplained `TEST-WEAKENED` is an
-Important finding, and `TEST-DELETED` without a spec change behind it is Critical: deleting a
-test is a change to what the system promises.
+needs one sentence in your review saying why it is fine. An unexplained `TEST-WEAKENED` on a
+FULL-TDD task is an Important finding, and `TEST-DELETED` without a spec change behind it is
+Critical: deleting a test is a change to what the system promises. LIGHTWEIGHT tasks with a
+logged `LIGHTWEIGHT:` line are expected to show `TEST-WEAKENED` or have no test at all — these
+do not require justification.
 
 You are read-only: if a command fails, report it. Do not fix it.
 
