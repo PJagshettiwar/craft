@@ -181,6 +181,23 @@ A phase that skips its line is incomplete.
 How to read, and what to say. Both halves matter: a review that reads everything costs more
 than it returns, and a review that says everything gets muted.
 
+### Investigate first, style the write-up second
+
+**Do not load prose or output-style guidance until you start writing.** A style file read at
+the top of the task shapes the search, not just the sentences. An agent that absorbed rules
+about concision and report structure before it opened the first file has already decided
+roughly how much it intends to find.
+
+Measured on a 459-line PR: with a prose style loaded up front, 12 findings from 16 tool calls.
+With the same style applied only at write-up, 33 findings from 37 calls. The highest-severity
+bug lived in a sibling repo's spec the styled run never opened.
+
+Investigate with no regard for how the report will read, and collect findings as raw notes —
+file, symbol, problem, fix. Apply the output style once the findings are fixed and the only
+remaining job is wording. If the write-up phase tempts you to drop a finding to keep the report
+tight, that is the failure this rule exists to prevent: brevity governs how you write a
+finding, never how hard you looked for one.
+
 ### Read budget — you are not indexing the repo
 
 **Do not read every changed file in full.** On a ten-file change that is thousands of lines of
@@ -523,9 +540,11 @@ the feature got built?** It reports deleted test files, new skip markers, droppe
 counts, and test files containing no assertion at all.
 
 It never blocks — a legitimate refactor can lower an assertion count. But every line it prints
-needs one sentence in your review saying why it is fine. An unexplained `TEST-WEAKENED` is an
-Important finding, and `TEST-DELETED` without a spec change behind it is Critical: deleting a
-test is a change to what the system promises.
+needs one sentence in your review saying why it is fine. An unexplained `TEST-WEAKENED` on a
+FULL-TDD task is an Important finding, and `TEST-DELETED` without a spec change behind it is
+Critical: deleting a test is a change to what the system promises. LIGHTWEIGHT tasks with a
+logged `LIGHTWEIGHT:` line are expected to show `TEST-WEAKENED` or have no test at all — these
+do not require justification.
 
 You are read-only: if a command fails, report it. Do not fix it.
 

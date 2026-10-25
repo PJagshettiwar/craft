@@ -44,7 +44,7 @@ not rules.
 |---|---|---|---|
 | 1 Explore & design | `/craft-explore` | decision record — problem, scope, options, decision, rejected | **user approves the design** |
 | 2 Artifacts | `/craft-propose` | `proposal.md`, `design.md`, delta specs, `tasks.md` | `openspec validate` passes |
-| 3 Implement | `/craft-apply` | code + tests, task-by-task, test-first | tests pass, all tasks `[x]` |
+| 3 Implement | `/craft-apply` | code + tests, task-by-task, tier-by-tier | tests pass, all tasks `[x]` |
 | 4 Review | `/craft-review-implementation` | findings, verdict | APPROVE / APPROVE WITH NITS |
 | 5 Archive | `/craft-archive` | deltas merged, knowledge written back | `openspec validate --strict` |
 

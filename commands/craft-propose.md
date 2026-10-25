@@ -311,22 +311,28 @@ behaviour. Distinguish "the code does X" (cite it) from "the code appears to int
 as inference). If the codebase cannot answer, write "Not determined — <what would resolve it>"
 rather than filling the gap with a plausible sentence.
 
-### Tasks — bite-sized, ordered, test-first
+### Tasks — bite-sized, ordered, tier-tagged
 
 Each step is one action, 2-5 minutes. The shape, per task:
 
 ```markdown
-### Task N: <component>
+### Task N: <component>  [FULL-TDD | LIGHTWEIGHT]
 
 **Files:**
 - Create: `exact/path/to/file.ext`
 - Modify: `exact/path/to/existing.ext`
-- Test:   `exact/path/to/test.ext`
+- Test:   `exact/path/to/test.ext`  (if FULL-TDD)
 
+**FULL-TDD tasks:**
 - [ ] Write the failing test
 - [ ] Run it, verify it fails for the right reason
 - [ ] Write the minimal implementation
 - [ ] Run it, verify it passes
+- [ ] Commit
+
+**LIGHTWEIGHT tasks:**
+- [ ] Implement the change
+- [ ] Add smoke test if verifiable; log LIGHTWEIGHT line if not
 - [ ] Commit
 ```
 
@@ -407,7 +413,7 @@ Artifacts:
 - proposal.md              what & why
 - specs/<capability>/      EARS scenarios, each naming the symbols it touches
 - design.md                how, grounded in file:line evidence
-- tasks.md                 N tasks, each test-first
+- tasks.md                 N tasks, each tier-tagged (FULL-TDD or LIGHTWEIGHT)
 
 openspec validate: PASS
 

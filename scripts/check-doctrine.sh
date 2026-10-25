@@ -21,13 +21,12 @@ SP="${SUPERPOWERS_HOME:-$HOME/.claude/plugins/cache/claude-plugins-official/supe
 # excuse the model is about to generate. Paraphrase kills it, so it is checked exactly.
 manifest() {
   cat <<'EOF'
-doctrine/tdd.md|test-driven-development|NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
-doctrine/tdd.md|test-driven-development|Violating the letter of the rules is violating the spirit of the rules.
-doctrine/tdd.md|test-driven-development|**MANDATORY. Never skip.**
-doctrine/tdd.md|test-driven-development|Thinking "skip TDD just this once"? Stop. That's rationalization.
-doctrine/tdd.md|test-driven-development|Write code before the test? Delete it. Start over.
-doctrine/tdd.md|test-driven-development|Red Flags - STOP and Start Over
-doctrine/tdd.md|test-driven-development|Common Rationalizations
+doctrine/tdd.md|test-driven-development|KEY SCENARIOS GET A FAILING TEST FIRST
+doctrine/tdd.md|test-driven-development|~60% scenario coverage
+doctrine/tdd.md|test-driven-development|Two Tiers
+doctrine/tdd.md|test-driven-development|Full TDD (test-first, RED-GREEN-REFACTOR)
+doctrine/tdd.md|test-driven-development|LIGHTWEIGHT:
+doctrine/tdd.md|test-driven-development|Guardrails
 doctrine/debugging.md|systematic-debugging|NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 doctrine/debugging.md|systematic-debugging|ALWAYS find root cause before attempting fixes. Symptom fixes are failure.
 doctrine/debugging.md|systematic-debugging|If ≥ 3: STOP and question the architecture

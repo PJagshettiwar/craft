@@ -18,7 +18,7 @@ subagents. Every command is one file you can read top to bottom.
 2. **Anti-hallucination gate.** Every phase forces AI to declare `UNKNOWN:` — what it could not determine and what would resolve it. Silent assumptions become visible ones you correct in five seconds.
 3. **Reuse-first enforcement.** `/craft-apply` cannot write a test until it proves nothing reusable exists — killing the #1 AI defect: the fourth copy of a helper that already lives three files over.
 4. **Git as institutional memory.** "We tried that in March and reverted it" is knowledge no docs hold. craft derives it from `git log -S` and `blame`, and flags a diff that undoes a prior deliberate commit.
-5. **TDD Iron Law.** No production code without a failing test first. Wrote code before the test? Delete it, start over. The doctrine is blunt because the rationalizations are predictable.
+5. **Tiered TDD.** Full TDD tasks get no production code without a failing test first — wrote code before the test? Delete it, start over. Lightweight tasks (config, docs, prompts) skip the ceremony, logging the decision instead. The doctrine is blunt where it needs to be, because the rationalizations are predictable.
 
 ---
 
@@ -69,7 +69,7 @@ degrades from about 70% context fill, and you do not want the review happening t
 | `/craft-sdlc` | **Main entry point.** Describe any problem; it drives the pipeline. |
 | `/craft-explore` | Fuzzy problem? Think it through. Checks whether it's been tried before. No code. |
 | `/craft-propose` | OpenSpec artifacts in one step. Each scenario names the symbols it touches. |
-| `/craft-apply` | Implement test-first. Reuse check blocks the first test of every task. |
+| `/craft-apply` | Implement tier-by-tier (Full TDD or Lightweight). Reuse check blocks the first test of every Full TDD task. |
 | `/craft-review-spec` | Drill the specs against the codebase *before* coding. |
 | `/craft-review-implementation` | Spec compliance, quality, security, conciseness & reuse, definition of done. |
 | `/craft-archive` | Verify, sync delta specs, write back what was learned, archive. |

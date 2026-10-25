@@ -159,7 +159,7 @@ if [ "${tests_mode:-0}" = 1 ]; then
 
   total=$((deleted + skipped + weakened))
   echo "SUMMARY-TESTS files=$checked deleted=$deleted skipped=$skipped weakened=$weakened base=$BASE"
-  [ "$total" -eq 0 ] || echo "  → Not necessarily wrong. But each one needs a sentence in the review saying why."
+  [ "$total" -eq 0 ] || echo "  → Expected for LIGHTWEIGHT tasks. FULL-TDD tasks need a sentence in the review saying why."
   exit 0
 fi
 
@@ -277,7 +277,7 @@ $(extract "$FILE")
 EOF
 
 # Freshness. A section claiming to be verified in 2024 is a claim, and a checkable one.
-now_months=$(( $(date +%Y) * 12 + $(date +%m) ))
+now_months=$(( 10#$(date +%Y) * 12 + 10#$(date +%m) ))
 while IFS= read -r line; do
   case "$line" in
     "## "*) cur="${line#\#\# }" ;;

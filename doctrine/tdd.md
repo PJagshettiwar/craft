@@ -1,42 +1,56 @@
 ## Test-Driven Development
 
-> Copied from Superpowers `test-driven-development` v5.0.7 (MIT, © 2025 Jesse Vincent).
-> The blunt passages are verbatim by design — see NOTICE. Do not soften them.
+> Adapted from Superpowers `test-driven-development` v5.0.7 (MIT, © 2025 Jesse Vincent).
 
 Write the test first. Watch it fail. Write minimal code to pass.
 
 **Core principle:** If you didn't watch the test fail, you don't know if it tests the right thing.
 
-**Violating the letter of the rules is violating the spirit of the rules.**
+### When to Use — Two Tiers
 
-### When to Use
+**Coverage target: ~60%, focused on scenarios that matter, not line count.**
+Test the happy path, the critical error path, and the edge case that would wake someone
+at 3am. Do not test getters, config wiring, or code that only reshapes data.
 
-**Always:** new features · bug fixes · refactoring · behavior changes
+**Full TDD (test-first, RED-GREEN-REFACTOR):**
+- New features with business logic
+- Bug fixes
+- Behavior changes to existing code
+- Security-sensitive code
 
-**Exceptions (ask your human partner):** throwaway prototypes · generated code · configuration files · legacy code with no test infrastructure (see Legacy escape below)
+**Lightweight (test-after or skip):**
+- Configuration changes (env vars, feature flags, thresholds)
+- Prompt/copy text updates
+- Documentation and comments
+- Trivial wiring (renaming, re-exports, moving files)
+- Generated code
+- Throwaway prototypes
 
-Thinking "skip TDD just this once"? Stop. That's rationalization.
+The tier is chosen per-task in the proposal phase. When unsure, default to Full TDD.
 
-### The Iron Law
+### The Iron Law (Full TDD tier only)
 
 ```
-NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
+KEY SCENARIOS GET A FAILING TEST FIRST
 ```
 
-Write code before the test? Delete it. Start over.
+Target ~60% scenario coverage, not line coverage. A scenario is: the happy path, the
+critical error path, or the edge case that would page someone. Getters, config wiring,
+and data reshaping are not scenarios.
 
-**No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
+For Full TDD tasks: write the test first for each key scenario, watch it fail, then implement.
 
-Implement fresh from tests. Period.
+For Lightweight tasks: implement first, add a smoke test if the change is verifiable,
+skip testing if it is not (config, docs, prompts). Log the decision:
+
+```
+LIGHTWEIGHT: <reason> — <tested-after | no-test-needed>
+```
 
 ### Resolving the test command
 
-Verify RED and Verify GREEN below are MANDATORY and both need a real command. Resolve it once,
-in this order, before the first task:
+Verify RED and Verify GREEN below are required for Full TDD tasks and both need a real command.
+Resolve it once, in this order, before the first task:
 
 ```
 CLAUDE.md ## Commands (test, and test-single)
@@ -65,7 +79,9 @@ This line is visible in review. The escape is a conscious, auditable decision �
 skip. It does not apply when a test command exists but the code is merely hard to test; that is
 a design problem, not a legacy problem.
 
-### Red-Green-Refactor
+### Red-Green-Refactor (Full TDD tier only)
+
+Skip this cycle for Lightweight tasks. For Full TDD tasks, follow the cycle below.
 
 ```
 RED → verify fails correctly → GREEN → verify passes, all green → REFACTOR → stay green → next
@@ -112,7 +128,7 @@ test('retry works', async () => {
 
 #### Verify RED — Watch It Fail
 
-**MANDATORY. Never skip.**
+**Required for Full TDD tasks.**
 
 Run `<TEST>`. Paste the assertion error, not just "FAILED".
 
@@ -133,7 +149,7 @@ are YAGNI.
 
 #### Verify GREEN — Watch It Pass
 
-**MANDATORY.**
+**Required for Full TDD tasks.**
 
 Run `<TEST>`, then the full suite.
 
@@ -185,77 +201,40 @@ assertion is a *spec change*, not a fix. Say so out loud and get approval first.
 | **Clear** | Name describes behavior | `test('test1')` |
 | **Shows intent** | Demonstrates desired API | Obscures what code should do |
 
-### Why Order Matters
+### Guardrails
 
-**"I'll write tests after to verify it works"** — Tests written after code pass immediately.
-Passing immediately proves nothing: might test wrong thing, might test implementation rather
-than behavior, might miss edge cases you forgot. You never saw it catch the bug. Test-first
-forces you to see the test fail, proving it actually tests something.
+If you find yourself skipping tests on a Full TDD task, stop: that is rationalization.
+If you find yourself writing full TDD for a config change, stop: that is ceremony.
 
-**"I already manually tested all the edge cases"** — Manual testing is ad-hoc. No record of
-what you tested, can't re-run when code changes, easy to forget cases under pressure. "It
-worked when I tried it" ≠ comprehensive.
+Match the tier to the task. When genuinely unsure, ask your human partner.
 
-**"Deleting X hours of work is wasteful"** — Sunk cost fallacy. The time is already gone. The
-"waste" is keeping code you can't trust. Working code without real tests is technical debt.
+### Coverage Target
 
-**"TDD is dogmatic, being pragmatic means adapting"** — TDD IS pragmatic: finds bugs before
-commit, prevents regressions, documents behavior, enables refactoring. "Pragmatic" shortcuts =
-debugging in production = slower.
+~60% scenario coverage. Test what matters:
+- The happy path
+- The critical error path (data loss, security, corruption)
+- The edge case that would page someone at 3am
 
-**"Tests after achieve the same goals - it's spirit not ritual"** — No. Tests-after answer
-"What does this do?" Tests-first answer "What should this do?" Tests-after are biased by your
-implementation. You test what you built, not what's required.
-
-### Common Rationalizations
-
-| Excuse | Reality |
-|--------|---------|
-| "Too simple to test" | Simple code breaks. Test takes 30 seconds. |
-| "I'll test after" | Tests passing immediately prove nothing. |
-| "Tests after achieve same goals" | Tests-after = "what does this do?" Tests-first = "what should this do?" |
-| "Already manually tested" | Ad-hoc ≠ systematic. No record, can't re-run. |
-| "Deleting X hours is wasteful" | Sunk cost fallacy. Keeping unverified code is technical debt. |
-| "Keep as reference, write tests first" | You'll adapt it. That's testing after. Delete means delete. |
-| "Need to explore first" | Fine. Throw away exploration, start with TDD. |
-| "Test hard = design unclear" | Listen to test. Hard to test = hard to use. |
-| "TDD will slow me down" | TDD faster than debugging. Pragmatic = test-first. |
-| "Manual test faster" | Manual doesn't prove edge cases. You'll re-test every change. |
-| "Existing code has no tests" | You're improving it. Add tests for existing code. |
-
-### Red Flags - STOP and Start Over
-
-- Code before test
-- Test after implementation
-- Test passes immediately
-- Can't explain why test failed
-- Tests added "later"
-- Rationalizing "just this once"
-- "I already manually tested it"
-- "Tests after achieve the same purpose"
-- "It's about spirit not ritual"
-- "Keep as reference" or "adapt existing code"
-- "Already spent X hours, deleting is wasteful"
-- "TDD is dogmatic, I'm being pragmatic"
-- "This is different because..."
-
-**All of these mean: Delete code. Start over with TDD.**
+Do NOT test:
+- Getters, setters, or trivial accessors
+- Config wiring and dependency plumbing
+- Code that only reshapes data between formats
+- Every permutation of valid input
 
 ### Verification Checklist
 
-Before marking work complete:
-
-- [ ] Every new function/method has a test
-- [ ] Watched each test fail before implementing
-- [ ] Each test failed for expected reason (feature missing, not typo)
-- [ ] Wrote minimal code to pass each test
+**Full TDD tasks:**
+- [ ] Key scenarios have a test that was watched failing before implementation
 - [ ] All tests pass
-- [ ] Output pristine (no errors, warnings)
-- [ ] Tests use real code (mocks only if unavoidable)
-- [ ] Edge cases and errors covered
-- [ ] No test asserts nothing, is skipped, or would pass with the code reverted
+- [ ] Test uses real code, not just mocks
 
-Can't check all boxes? You skipped TDD. Start over.
+**Lightweight tasks:**
+- [ ] Smoke test added if the change is verifiable
+- [ ] `LIGHTWEIGHT:` line emitted with reason
+
+**Both tiers:**
+- [ ] Output pristine (no errors, warnings)
+- [ ] No test weakened, skipped, or deleted without approval
 
 ### When Stuck
 
@@ -273,9 +252,5 @@ adding test-only methods to production classes; mocking without understanding de
 
 ### Final Rule
 
-```
-Production code → test exists and failed first
-Otherwise → not TDD
-```
-
-No exceptions without your human partner's permission.
+Full TDD tasks: test exists and failed first, or it is not done.
+Lightweight tasks: the decision was logged, not silently skipped.
